@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block title %}Home — CleanConnect{% endblock %}
+
+{% block content %}
+  <h1 class="page-title">Waste issue reporting</h1>
+  <p class="page-lead">
+    Submit reports about missed collections, illegal dumping, or overflowing bins. Each report receives a reference number you can use to follow progress.
+  </p>
+
+  <section class="hero">
+    <h2 class="visually-hidden">Start here</h2>
+    <p class="block-spaced text-muted max-w-prose">
+      This service is intended for residents and community contacts. Municipal staff may use the reports list to filter and export data for planning.
+    </p>
+    <div class="actions">
+      <a class="btn btn-primary" href="{% url 'reports_dashboard' %}">View reports</a>
+      {% if user.is_authenticated %}
+        <a class="btn btn-secondary" href="{% url 'report_create' %}">Report an issue</a>
+      {% endif %}
+    </div>
+  </section>
+
+  <div class="grid-2">
+    <div class="card">
+      <h2>Residents</h2>
+      <p>Submit a description and location, and attach a photo if you can. You will receive a tracking ID for your record.</p>
+    </div>
+    <div class="card">
+      <h2>Status</h2>
+      <p>Reports show a status (for example submitted, in progress, resolved). You can filter the list by date and export a spreadsheet if needed.</p>
+    </div>
+  </div>
+{% endblock %}

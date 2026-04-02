@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+
+{% block title %}Reports — CleanConnect{% endblock %}
+
+{% block content %}
+  <h1 class="page-title">Report register</h1>
+  <p class="page-lead">Search by date and status. You can download the current list as a CSV file for your records.</p>
+
+  <div class="toolbar">
+    <form class="toolbar-row" method="get" action="{% url 'reports_dashboard' %}">
+      <div class="field">
+        <label for="date_from">From</label>
+        <input type="date" id="date_from" name="date_from" value="{{ date_from }}">
+      </div>
+      <div class="field">
+        <label for="date_to">To</label>
+        <input type="date" id="date_to" name="date_to" value="{{ date_to }}">
+      </div>
+      <div class="field">
+        <label for="status">Status</label>
+        <select id="status" name="status">
+          <option value="">All</option>
+          {% for value, label in status_choices %}
+            <option value="{{ value }}" {% if status == value %}selected{% endif %}>{{ label }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="field field--action">
+        <button type="submit" class="btn btn-primary">Apply filters</button>
+      </div>
+      <div class="field field--action">
+        <button type="submit" name="export" value="csv" class="btn btn-secondary">Export CSV</button>
+      </div>
+    </form>
+  </div>
+
+  {% if user.is_authenticated %}
+    <p class="block-spaced">
+      <a class="btn btn-primary" href="{% url 'report_create' %}">Report an issue</a>
+    </p>
+  {% else %}
+    <p class="block-spaced text-muted">
+      <a href="{% url 'accounts:login' %}">Log in</a> to submit a new report.
+    </p>
+  {% endif %}
+
+  <div class="table-wrap">
+    {% if reports %}
+      <table class="data">
+        <thead>
+          <tr>
+            <th>Tracking</th>
+            <th>Issue</th>
+            <th>Location</th>
+            <th>Status</th>
+            <th>Reported</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for r in reports %}
+            <tr>
+              <td><strong>{{ r.tracking_id }}</strong></td>
+              <td>{{ r.issue_type }}</td>
+              <td>{{ r.location }}</td>
+              <td>{{ r.status }}</td>
+              <td>{{ r.date_reported|date:"M j, Y H:i" }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <div class="empty">
+        <p>No reports match these filters yet.</p>
+        {% if user.is_authenticated %}
+          <p><a class="btn btn-primary" href="{% url 'report_create' %}">Report an issue</a></p>
+        {% endif %}
+      </div>
+    {% endif %}
+  </div>
+{% endblock %}
